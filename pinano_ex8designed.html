@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌸 (Garden Tropical-themed Party Setup Form 🌸</title>
+  <link rel="stylesheet" type="text/css" href="pinano_ex9.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Parisienne&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 
+  Name: Gewell Piñano
+  Section: CMSC 12 G4L
+  File: pinano_ex8designed.html
+  Description: A tropical coquette–themed party setup form with floral elements, glowing pastel accents, 
+               and animated confetti. The layout is styled externally using CSS only.
+
+  Resources Used:
+  • W3Schools (https://www.w3schools.com/css/) – for references on form styling, gradients, and positioning.
+  • MDN Web Docs (https://developer.mozilla.org/en-US/docs/Web/CSS) – for keyframes, blur filters, and z-index layering.
+  • Google Fonts (https://fonts.google.com/) – for importing “Playfair Display” and “Parisienne” fonts.
+  • Personal experimentation and prior exercises for animation, floating elements, and responsive layout.
+
+  Notes:
+  • All design images (background, flower PNGs, confetti) are included in the same folder.
+  • Please extract all files before opening this HTML file to view the complete design.
+  -->
+
+  <div class="confetti confetti1"></div>
+  <div class="confetti confetti2"></div>
+  <div class="confetti confetti3"></div>
+  <div class="confetti confetti4"></div>
+  <div class="confetti confetti5"></div>
+
+  <div class="floating-decor">
+    <img src="pinkflwr.png" class="icon pinkflwr1">
+    <img src="pinkflwr.png" class="icon pinkflwr2">
+    <img src="pinkflwr.png" class="icon pinkflwr3">
+    <img src="pinkflwr.png" class="icon pinkflwr4">
+    <img src="pinkflwr.png" class="icon pinkflwr5">
+  </div>
+
+  <h1>🌺 Party Setup Form 🌺</h1>
+
+  <form>
+    <!-- Customer Information -->
+    <fieldset>
+      <legend>Customer Information</legend>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required><br><br>
+
+      <label for="mobile">Mobile Number:</label>
+      <input type="text" id="mobile" name="mobile" placeholder="09XXXXXXXXX" pattern="09[0-9]{9}" required><br><br>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required><br><br>
+    </fieldset>
+
+    <!-- Party Details -->
+    <fieldset>
+      <legend>Party Details</legend>
+
+      <label for="numPeople">Number of People:</label>
+      <input type="number" id="numPeople" name="numPeople" required><br><br>
+
+      <label class="subtitle">Appetizer:</label><br>
+      <label><input type="radio" name="appetizer" value="Salad" checked> Salad 🥗</label><br>
+      <label><input type="radio" name="appetizer" value="Bread w/ Dip"> Bread w/ Dip 🥖</label><br>
+      <label><input type="radio" name="appetizer" value="Tomato Surprise"> Tomato Surprise 🍅</label><br>
+      <label><input type="radio" name="appetizer" value="Mushroom Bites"> Mushroom Bites 🍄</label><br><br>
+
+      <label class="subtitle">Main Dishes:</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Roast Beef"> Roast Beef 🥩</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Beef Steak"> Beef Steak 🐮</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Pork Spareribs"> Pork Spareribs 🍖</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Pork Marbella"> Pork Marbella 🐷</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Grilled Chicken"> Grilled Chicken 🍗</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Roast Chicken"> Roast Chicken 🍗</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Broiled Salmon"> Broiled Salmon 🐟</label><br>
+      <label><input type="checkbox" name="mainDishes" value="Grilled Salmon"> Grilled Salmon 🐠</label><br>
+
+
+      <label class="subtitle">Desserts:</label><br>
+      <label><input type="checkbox" name="Desserts" value="Molten Chocolate Cake"> Molten Chocolate Cake 🍫</label><br>
+      <label><input type="checkbox" name="Desserts" value="Red Velvet Cake"> Red Velvet Cake 🍰</label><br>
+      <label><input type="checkbox" name="Desserts" value="Lemon Bars"> Lemon Bars 🍋</label><br>
+      <label><input type="checkbox" name="Desserts" value="Peanut Butter Bars"> Peanut Butter Bars 🥜</label><br>
+      <label><input type="checkbox" name="Desserts" value="Buko Pie"> Buko Pie 🥥</label><br>
+      <label><input type="checkbox" name="Desserts" value="Lemon Meringue Pie"> Lemon Meringue Pie 🥧</label><br>
+
+
+      <label class="subtitle">Type of Rice:</label><br>
+      <label><input type="radio" name="rice" value="Plain" checked> Plain Rice 🍚</label><br>
+      <label><input type="radio" name="rice" value="Garlic"> Garlic Rice 🧄</label><br><br>
+      <label><input type="radio" name="rice" value="Bagoong"> Bagoong Rice 🦐</label><br><br>
+
+      <label class="subtitle">Drinks:</label><br>
+      <label><input type="radio" name="drinks" value="Cucumber Lemonade" checked> Cucumber Lemonade 🥒</label><br>
+      <label><input type="radio" name="drinks" value ="Red Iced Tea"/> Red Iced Tea 🍹</label><br/>
+      <label><input type="radio" name="drinks" value="Ripe Mango Juice"> Ripe Mango Juice 🥭</label><br>
+    </fieldset>
+
+    <!-- Venue Details -->
+    <fieldset>
+      <legend>Venue Details</legend>
+      <label for="venueAddress">Venue Address:</label><br>
+      <textarea id="venueAddress" name="venueAddress" rows="5" cols="60" placeholder="Address here..." required></textarea><br><br>
+
+      <label for="partyDate">Party Date:</label>
+      <input type="date" id="partyDate" name="partyDate" required><br><br>
+
+      <label for="partyTime">Party Time:</label>
+      <input type="time" id="partyTime" name="partyTime" required>
+    </fieldset>
+
+    <button type="submit">💌 Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <footer>
+  🌸 Designed by Gewell Piñano | CMSC 12 G4L | Tropical Coquette Garden Theme 🌿<br>
+  <small>References: W3Schools, MDN Web Docs, Google Fonts</small>
+</footer>
+
+</body>
+</html>

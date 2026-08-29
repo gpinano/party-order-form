@@ -1,0 +1,270 @@
+/* 
+Name: Gewell Piñano
+Section: CMSC 12 G4L
+File: pinano_ex9.css
+Description: Tropical garden–coquette aesthetic CSS theme with gradient text, glowing title animation,
+             floating flower icons, and falling confetti effect.
+
+Resources and References:
+• W3Schools CSS Tutorials (https://www.w3schools.com/css/) – syntax for forms, gradients, hover effects, and box shadows.
+• MDN Web Docs (https://developer.mozilla.org/en-US/docs/Web/CSS) – reference for keyframe animation, blur filter, 
+  and positioning properties.
+• Google Fonts (https://fonts.google.com/) – used for “Playfair Display” and “Parisienne” fonts.
+• Inspiration for confetti/floating animation: combined knowledge from CSS transform, opacity, and keyframes animation guides.
+• All effects (float, glow, shimmer, blur) manually coded without third-party CSS libraries.
+
+Note:
+• This stylesheet is purely external; no inline or embedded CSS was used.
+• Extract all image files before previewing to ensure full visual design appears correctly.
+*/
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: 
+    linear-gradient(rgba(255,182,193,0.3), rgba(255,218,185,0.4)),
+    url('gardenpink.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #4e2a2a;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* 
+Fonts imported from Google Fonts: https://fonts.google.com/
+References for syntax and layout inspiration: https://www.w3schools.com/css/
+*/
+
+
+/* 🌺 Animated Title */
+h1 {
+  text-align: center;
+  font-family: 'Parisienne', cursive;
+  font-size: 70px; 
+  background: linear-gradient(45deg, #ff8b61, #ff6f91, #ffa07a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(255, 182, 193, 0.9);
+  margin-top: 40px;
+  animation: shimmer 3s infinite alternate, floatTitle 6s ease-in-out infinite;
+}
+
+/* glowing shimmer */
+@keyframes shimmer {
+  0% { text-shadow: 0 0 10px #ffb5a7, 0 0 25px #ffd6e0; }
+  100% { text-shadow: 0 0 25px #ff758f, 0 0 45px #ffc3a0; }
+}
+
+/* gentle floating motion */
+@keyframes floatTitle {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* 🌸 Form Container */
+form {
+  width: 70%;
+  margin: 50px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.9) url('aesthetic.jpg') center/cover no-repeat;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+  border: 2px solid #ffc3a0;
+  position: relative;
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+form::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, rgba(255,183,131,0.5), rgba(255,210,220,0.5), rgba(255,240,210,0.5));
+  z-index: -1;
+  filter: blur(18px);
+}
+
+/* 🌼 Fieldsets */
+fieldset {
+  border: 2px solid #ffa07a;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #5b4034;
+}
+
+legend {
+  font-family: 'Parisienne', cursive;
+  font-size: 28px;
+  background: linear-gradient(90deg, #ff8b61, #ff6f91);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(255, 183, 131, 0.6);
+}
+
+/* 🌿 Inputs */
+input, textarea {
+  width: 95%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ffb5a7;
+  border-radius: 10px;
+  font-family: 'Playfair Display', serif;
+  background-color: #fff8f8;
+  color: #5a2929;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff758f;
+  outline: none;
+  background-color: #fff0f5;
+  box-shadow: 0 0 8px rgba(255, 183, 131, 0.5);
+}
+
+/* 🌞 Buttons */
+button {
+  background: linear-gradient(to right, #ff8b61, #ff6f91, #ffa07a);
+  border: none;
+  border-radius: 15px;
+  padding: 12px 25px;
+  font-size: 18px;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 173, 96, 0.7);
+}
+
+/* 🌺 Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+  background-color: rgba(255, 240, 245, 0.9);
+  color: #a35d7e;
+  border-top: 2px solid #ffa07a;
+  font-family: 'Playfair Display', serif;
+}
+
+/* 🌷 Floating Tropical Elements */
+.floating-icons img {
+  position: absolute;
+  width: 130px;
+  opacity: 0.9;
+  animation: float 6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 10px rgba(255,192,203,0.7));
+}
+
+.pinkflwr1 { top: 70px; left: 60px; animation-delay: 0s; }
+.pinkflwr2 { bottom: 100px; right: 70px; animation-delay: 2s; width: 150px; }
+.pinkflwr3 { top: 150px; right: 40px; width: 160px; animation-delay: 1.5s; }
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+  100% { transform: translateY(12px) rotate(-2deg); }
+}
+
+/* 🌺 Floating Decorations */
+.floating-decor img {
+  position: absolute;
+  opacity: 0.85;
+  width: 100px;
+  pointer-events: none;
+  animation: floaty 8s ease-in-out infinite alternate;
+}
+
+.pinkflwr1 { top: 60px; left: 50px; animation-delay: 0s; width: 120px; }
+.pinkflwr2 { top: 150px; right: 100px; animation-delay: 2s; width: 140px; }
+.pinkflwr3 { bottom: 80px; left: 100px; animation-delay: 1s; width: 100px; }
+.pinkflwr4 { top: 200px; right: 200px; animation-delay: 3s; width: 90px; }
+.pinkflwr5 { bottom: 50px; right: 50px; animation-delay: 4s; width: 80px; }
+
+/* 🌈 Floating animation effect */
+@keyframes floaty {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+  50% { transform: translateY(-15px) rotate(3deg); opacity: 1; }
+  100% { transform: translateY(15px) rotate(-3deg); opacity: 0.9; }
+}
+
+/* 🌺 Falling Confetti */
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  background-image: url('sparkle.png'); 
+  background-size: cover;
+  animation: fall 6s linear infinite;
+  z-index: 999;
+}
+
+.confetti1 { left: 10%; animation-delay: 0s; }
+.confetti2 { left: 30%; animation-delay: 1s; }
+.confetti3 { left: 50%; animation-delay: 2s; }
+.confetti4 { left: 70%; animation-delay: 3s; }
+.confetti5 { left: 90%; animation-delay: 4s; }
+
+/* 🌸 To fix label alignment and spacing */
+label {
+  display: block;
+  margin: 6px 0;
+  font-size: 17px;
+  color: #5a2929;
+  line-height: 1.6;
+}
+
+/* To align radio and checkbox inputs with their text */
+input[type="radio"],
+input[type="checkbox"] {
+  vertical-align: middle;
+  margin-right: 8px;
+  transform: scale(1.1);
+}
+
+/* 🌷 Subtitles only (Appetizer, Main Dishes, Desserts, Drinks) */
+.subtitle {
+  display: block;
+  font-family: 'Parisienne', cursive;
+  font-size: 28px;
+  margin-top: 25px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #ff8b61, #ff6f91);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 183, 131, 0.5);
+}
+
+footer small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #ff6f91;
+  opacity: 0.9;
+  font-style: italic;
+  text-shadow: 0 0 5px rgba(255, 192, 203, 0.6);
+}
+
